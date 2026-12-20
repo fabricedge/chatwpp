@@ -4,7 +4,7 @@ Static landing page that generates WhatsApp (`wa.me`) chat links with a pre-fill
 
 Landing page estática para gerar links de conversa no WhatsApp (`wa.me`) com número e mensagem já preenchidos.
 
-**Live / Produção:** https://chamazap.elafi.store/
+**Live / Produção:** https://chamazap.elafi.store/ · https://chatwpp.elafi.store/
 
 ---
 
