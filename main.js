@@ -120,11 +120,14 @@
   };
 
   const normalizeNumber = (value) => {
-    let digits = (value || '').replace(/\D/g, '');
+    const raw = String(value || '').trim();
+    let digits = raw.replace(/\D/g, '');
     if (!digits) return '';
+    const explicitIntl = raw.startsWith('+') || raw.startsWith('00');
     if (digits.startsWith('00')) digits = digits.slice(2);
     // DDI padrão: Brasil (55) quando o número vier só com DDD + número.
-    if (digits.length === 10 || digits.length === 11) return `55${digits}`;
+    // Se o usuário informou +/00, mantém o número internacional como está.
+    if (!explicitIntl && (digits.length === 10 || digits.length === 11)) return `55${digits}`;
     return digits;
   };
 
@@ -150,7 +153,7 @@
       return null;
     }
     const digits = normalizeNumber(numberInput.value);
-    if (digits.length < 12 || digits.length > 15) {
+    if (digits.length < 10 || digits.length > 15) {
       setStatus('errInvalid', 'error');
       numberInput.focus();
       return null;
