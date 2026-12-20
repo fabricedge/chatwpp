@@ -128,10 +128,11 @@ h1, p {
   gap: 28px;
 }
 
-.intro {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .icon-badge {
@@ -144,7 +145,47 @@ h1, p {
   align-items: center;
   justify-content: center;
   box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
-  margin-bottom: 4px;
+  flex: none;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: #f3f8f5;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.is-active {
+  background: #fff;
+  color: var(--accent-strong);
+  box-shadow: 0 1px 3px rgba(16, 35, 26, 0.08);
+}
+
+.intro {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
 }
 
 .eyebrow {
@@ -355,6 +396,11 @@ h1 {
   text-align: center;
   font-size: 0.8rem;
   color: #7a8e84;
+}
+
+.footnote-sep {
+  margin-inline: 6px;
+  color: #a8b8af;
 }
 
 .footnote-link {
