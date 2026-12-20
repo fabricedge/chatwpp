@@ -16,7 +16,14 @@
     else delete status.dataset.state;
   };
 
-  const normalizeNumber = (value) => (value || '').replace(/\D/g, '');
+  const normalizeNumber = (value) => {
+    let digits = (value || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('00')) digits = digits.slice(2);
+    // DDI padrão: Brasil (55) quando o número vier só com DDD + número.
+    if (digits.length === 10 || digits.length === 11) return `55${digits}`;
+    return digits;
+  };
 
   const buildLink = () => {
     const digits = normalizeNumber(numberInput.value);
@@ -33,14 +40,15 @@
   };
 
   const validate = () => {
-    const digits = normalizeNumber(numberInput.value);
-    if (!digits) {
-      setStatus('Informe o número do WhatsApp (com DDI e DDD).', 'error');
+    const raw = (numberInput.value || '').replace(/\D/g, '');
+    if (!raw) {
+      setStatus('Informe o número do WhatsApp com DDD (o DDI +55 é opcional).', 'error');
       numberInput.focus();
       return null;
     }
-    if (digits.length < 10 || digits.length > 15) {
-      setStatus('Confira o número: use DDI + DDD + número (10 a 15 dígitos).', 'error');
+    const digits = normalizeNumber(numberInput.value);
+    if (digits.length < 12 || digits.length > 15) {
+      setStatus('Confira o número: use DDD + número (o DDI +55 é adicionado automaticamente).', 'error');
       numberInput.focus();
       return null;
     }
